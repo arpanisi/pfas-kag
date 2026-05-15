@@ -1,0 +1,52 @@
+# Old/exploratory code — not tracked
+old_codes/
+
+# Coverage
+htmlcov/
+.coverage
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environments
+.env
+.venv
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data & outputs
+*.csv
+*.xlsx
+*.pkl
+*.html
+*.zip
+*.png
+*.svg
+*.html
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Claude Code
+.claude/
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store

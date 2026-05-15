@@ -29,9 +29,7 @@ def _cfcoo(smiles: str) -> bool:
 def _oosof(smiles: str) -> bool:
     p1 = re.compile(r"Cc1ccc\(S\(=O\)\(=O\)OC+(C\(F\)\(F\))+F\)cc1")
     p2 = re.compile(r"Cc1ccc\(S\(=O\)\(=O\)OC(C\(F\)\(F\))+C\(F\)F\)cc1")
-    p3 = re.compile(
-        r"Cc1ccc\(S\(=O\)\(=O\)OC+(C\(F\)\(F\))+COS\(=O\)\(=O\)c2ccc\(C\)cc2\)cc1"
-    )
+    p3 = re.compile(r"Cc1ccc\(S\(=O\)\(=O\)OC+(C\(F\)\(F\))+COS\(=O\)\(=O\)c2ccc\(C\)cc2\)cc1")
     return bool(p1.search(smiles) or p2.search(smiles) or p3.search(smiles))
 
 
@@ -193,9 +191,7 @@ def _fsoon(smiles: str) -> bool:
         return False
     patt1 = Chem.MolFromSmiles("CC(F)(F)S(=O)(=O)Nc1ccccc1")
     patt2 = Chem.MolFromSmiles("CN(CCOC(N)=O)S(=O)(=O)C(C)(F)F")
-    patt3 = Chem.MolFromSmiles(
-        "CO/C(O)=N/c1cccc(/N=C(\\O)OCCCCN(C)S(=O)(=O)C(C)(F)F)c1"
-    )
+    patt3 = Chem.MolFromSmiles("CO/C(O)=N/c1cccc(/N=C(\\O)OCCCCN(C)S(=O)(=O)C(C)(F)F)c1")
     patt4 = Chem.MolFromSmarts("CC(F)(F)S(=O)(=O)NCc1ccccc1")
     return (
         mol.HasSubstructMatch(patt1)
@@ -233,9 +229,7 @@ def _cnof(smiles: str) -> bool:
     mol = Chem.MolFromSmiles(smiles)
     if mol is None:
         return False
-    patt = Chem.MolFromSmiles(
-        "O=C(Nc1ccccc1)C1(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C1(F)F"
-    )
+    patt = Chem.MolFromSmiles("O=C(Nc1ccccc1)C1(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C1(F)F")
     return mol.HasSubstructMatch(patt)
 
 
@@ -265,10 +259,7 @@ def _fffc(smiles: str) -> bool:
         return True
     if x is None:
         return False
-    return (
-        x["C"] + x["H"] + x["F"] == x["nums"]
-        and x["C"] + 1 - (x["F"] + x["H"]) / 2 == 4
-    )
+    return x["C"] + x["H"] + x["F"] == x["nums"] and x["C"] + 1 - (x["F"] + x["H"]) / 2 == 4
 
 
 def _ppfpff(smiles: str) -> bool:
@@ -295,9 +286,7 @@ def _occof(smiles: str) -> bool:
     patt2 = Chem.MolFromSmiles("FC(F)Oc1ccccc1")
     patt3 = Chem.MolFromSmiles("CC(F)(F)CCCOc1ccccc1")
     return (
-        mol.HasSubstructMatch(patt1)
-        or mol.HasSubstructMatch(patt2)
-        or mol.HasSubstructMatch(patt3)
+        mol.HasSubstructMatch(patt1) or mol.HasSubstructMatch(patt2) or mol.HasSubstructMatch(patt3)
     )
 
 

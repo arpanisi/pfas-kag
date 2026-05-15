@@ -84,6 +84,7 @@ def test_perfluoroethane_is_pfas() -> None:
 # Non-PFAS molecules
 # ---------------------------------------------------------------------------
 
+
 @pytest.mark.parametrize(
     "smiles,label",
     [

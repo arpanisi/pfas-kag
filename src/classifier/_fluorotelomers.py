@@ -19,10 +19,7 @@ def _is_perfluoroalkane_chain(smiles: str) -> bool:
     x = count_atoms(smiles)
     if x is None:
         return False
-    return (
-        x["nums"] == x["C"] + x["F"]
-        and x["C"] * 2 + 2 == x["F"]
-    )
+    return x["nums"] == x["C"] + x["F"] and x["C"] * 2 + 2 == x["F"]
 
 
 def _is_pure_alkyl(smiles: str) -> bool:

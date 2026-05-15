@@ -118,9 +118,7 @@ def _pfdisas(smiles: str) -> bool:
 
 
 def _pfca_anhydrides(smiles: str) -> bool:
-    return bool(
-        re.search(r"O=C\(OC\(=O\)(C\(F\)\(F\))+F\)(C\(F\)\(F\))+F", smiles)
-    )
+    return bool(re.search(r"O=C\(OC\(=O\)(C\(F\)\(F\))+F\)(C\(F\)\(F\))+F", smiles))
 
 
 def _pfca_esters(smiles: str) -> bool:
@@ -157,9 +155,8 @@ def _pfsa_derivatives(smiles: str) -> bool:
     x = count_atoms(smiles)
     if x is None:
         return False
-    return (
-        x["C"] + x["H"] + x["F"] + x["O"] + x["S"] == x["nums"]
-        and (mol.HasSubstructMatch(patt1) or mol.HasSubstructMatch(patt2))
+    return x["C"] + x["H"] + x["F"] + x["O"] + x["S"] == x["nums"] and (
+        mol.HasSubstructMatch(patt1) or mol.HasSubstructMatch(patt2)
     )
 
 

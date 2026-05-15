@@ -80,8 +80,7 @@ def _polyfesas(smiles: str) -> bool:
     if x is None:
         return False
     return (
-        x["F"] + x["H"] + x["C"] + x["Br"] + x["Cl"] + x["Br"] + x["I"] + x["O"]
-        == x["nums"]
+        x["F"] + x["H"] + x["C"] + x["Br"] + x["Cl"] + x["Br"] + x["I"] + x["O"] == x["nums"]
         and x["O"] >= 1
         and x["C"] + 1 - (x["F"] + x["H"] + x["Cl"] + x["Br"] + x["I"]) / 2 == 0
     )
@@ -125,9 +124,7 @@ def _ooff(smiles: str) -> bool:
     patt_sulf = Chem.MolFromSmiles("CS(=O)(O)=O")
     if mol.HasSubstructMatch(patt_sulf):
         return False
-    return any(
-        p.search(smiles) is not None for p in (p1, p2, p3, p4, p5)
-    )
+    return any(p.search(smiles) is not None for p in (p1, p2, p3, p4, p5))
 
 
 def _oclfff(smiles: str) -> bool:
@@ -163,10 +160,7 @@ def _misuan(smiles: str) -> bool:
     x = count_atoms(smiles)
     if x is None:
         return False
-    return (
-        x["C"] + x["F"] + x["H"] + x["O"] == x["nums"]
-        and x["O"] >= 3
-    )
+    return x["C"] + x["F"] + x["H"] + x["O"] == x["nums"] and x["O"] >= 3
 
 
 def _polyoh(smiles: str) -> bool:

@@ -23,9 +23,7 @@ def _is_perfluoroalkane_chain(smiles: str) -> bool:
     if x is None:
         return False
     return (
-        x["C"] + x["F"] == x["nums"]
-        and x["C"] * 2 + 2 == x["F"]
-        and x["C"] + 1 - x["F"] / 2 == 0
+        x["C"] + x["F"] == x["nums"] and x["C"] * 2 + 2 == x["F"] and x["C"] + 1 - x["F"] / 2 == 0
     )
 
 
@@ -194,10 +192,7 @@ def _paecfs(smiles: str) -> bool:
     x = count_atoms(candidate)
     if x is None:
         return False
-    return (
-        x["F"] + x["C"] + x["O"] == x["nums"]
-        and x["C"] + 1 - x["F"] / 2 == 0
-    )
+    return x["F"] + x["C"] + x["O"] == x["nums"] and x["C"] + 1 - x["F"] / 2 == 0
 
 
 def _pfacs(smiles: str) -> bool:
@@ -290,9 +285,7 @@ def _perfluoroalkanes(smiles: str) -> bool:
     if x is None:
         return False
     return (
-        x["C"] + x["F"] == x["nums"]
-        and x["C"] * 2 + 2 == x["F"]
-        and x["C"] + 1 - x["F"] / 2 == 0
+        x["C"] + x["F"] == x["nums"] and x["C"] * 2 + 2 == x["F"] and x["C"] + 1 - x["F"] / 2 == 0
     )
 
 

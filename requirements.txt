@@ -1,0 +1,17 @@
+# Core cheminformatics
+rdkit>=2023.9
+mhfp>=1.9.6
+numpy<2          # mhfp uses a 61-bit Mersenne prime incompatible with numpy 2.x
+
+# Descriptor libraries (optional — import-guarded in the code)
+mordred>=1.2.0
+padelpy>=0.1.13
+map4>=1.0
+
+# Mol2Vec (optional — import-guarded in the code)
+mol2vec>=0.2
+gensim>=4.0
+
+# Language model featurizers (optional — import-guarded in the code)
+transformers>=4.40
+torch>=2.1
